@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Adagio Medical Holdings, Inc. (Nasdaq: ADGM) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Adagio Medical (Nasdaq: ADGM) investor relations page. Not affiliated with Adagio Medical Holdings, Inc.; the official IR site is https://investors.adagiomedical.com.">
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&amp;family=Public+Sans:wght@400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#007ec5" --strategy drenched --neutral-hue 262  (drenched)
+     accent   #007ec5 oklch(0.572 0.142 244.4)
+     measured: white on --accent-ink 7.06:1, --accent-ink on --paper 6.86:1, --text-mid on --tint 5.67:1 */
+  --H: 244.4; --Hn: 262;
+  --accent:        oklch(0.572 0.142 244.4); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.572 0.142 244.4 / 0.14);
+  --accent-lt:     oklch(0.86 0.074 244.4); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.114 244.4); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.099 244.4); /* hover */
+  --ink:           oklch(0.262 0.062 262); /* headings: the same navy */
+  --deep:          oklch(0.262 0.062 262); /* REAL deck navy, sampled #142340 at the edge of the hero photograph, so the photo dissolves into it */
+  --deep-2:        oklch(0.195 0.050 262); /* footer */
+  --paper:         oklch(0.99 0.004 262);
+  --card:          oklch(0.996 0.001 262);
+  --tint:          oklch(0.965 0.017 244.4); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 244.4); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.009 262);
+  --text-mid:      oklch(0.49 0.011 262);
+  --line:          oklch(0.30 0.010 262 / 0.13);
+  --field:         oklch(0.485 0.122 246); /* the logo blue #007ec5, deepened until white text clears 4.5:1 */
+  --line-d:        oklch(0.98 0.010 244.4 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.099 244.4 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.010 244.4 / 0.05);
+  --serif:         'Jost', system-ui, sans-serif;
+  --sans:          'Public Sans', system-ui, sans-serif;
+  --mono:          'Geist Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:layer */
+/* ===== Adagio Medical visible layer: full-bleed photo and colour halves with one centred drawing band, drenched in the company's own navy and logo blue.
+   Jost (geometric, kin to the Futura-style wordmark) / Public Sans / Geist Mono (the site's own face). ===== */
+h1,h2,h3{font-weight:500;letter-spacing:-.022em;text-wrap:balance}
+.tm{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(2.7rem,6vw,5.5rem);line-height:.98;letter-spacing:-.035em;font-weight:500}
+h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.06}
+h3{font-size:clamp(1.25rem,1.9vw,1.55rem);line-height:1.2}
+p{text-wrap:pretty}
+.small{font-size:.88rem;line-height:1.55;color:var(--text-mid)}
+.big{font-family:var(--serif);font-weight:500;letter-spacing:-.055em;line-height:.82;font-variant-numeric:lining-nums}
+.btn-white{background:#fff;color:var(--accent-ink)} .btn-white:hover{background:var(--tint)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+figcaption{font:400 .7rem/1.5 var(--mono);letter-spacing:.01em}
+.spine{max-width:960px;margin-inline:auto;text-align:center}
+.spine .eyebrow{justify-content:center}
+.spine .lead{margin:18px auto 0;max-width:900px}
+
+/* ---------- hero ---------- */
+.hero{padding:0;color:#fff;overflow:clip}
+.hero h1{color:#fff}
+.hero .eyebrow{color:var(--accent-lt)} .hero .eyebrow::before{background:var(--accent-lt)}
+.hero .lead{color:oklch(0.91 0.02 250);margin-top:24px;max-width:34em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;min-height:min(calc(100svh - 250px),700px)}
+.hero-copy{padding:clamp(40px,5vw,72px) 0 clamp(36px,4vw,56px);padding-inline-start:max(22px,calc((100vw - var(--wrap)) / 2));position:relative;z-index:1}
+.hero-art{position:relative;margin:0;align-self:stretch;min-height:560px}
+.hero-art svg,.hero-art img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hero-art svg{width:min(900px,134%);height:auto;aspect-ratio:1;overflow:visible;
+  -webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent 84%);mask-image:linear-gradient(to bottom,#000 66%,transparent 84%)}
+.hero-art img{width:min(640px,96%);height:auto;aspect-ratio:1}
+.hero-art figcaption{position:absolute;right:max(22px,calc((100vw - var(--wrap)) / 2));bottom:18px;max-width:46ch;text-align:right;color:oklch(0.88 0.03 250)}
+.motif-ray{opacity:.9;transform-origin:450px 450px;animation:motif-frost 8s ease-in-out infinite;animation-delay:calc(var(--i) * -.62s)}
+@keyframes motif-frost{0%,55%,100%{opacity:.9;transform:none}78%{opacity:.3;transform:scale(.93)}}
+#hero-motif.paused .motif-ray{animation-play-state:paused}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(var(--wrap),100% - 44px);margin-inline:auto;border-top:1px solid oklch(1 0 0 / .28)}
+.proof > div{padding:22px 22px 34px 0} .proof > div + div{padding-left:22px;border-left:1px solid oklch(1 0 0 / .16)}
+.proof dt{font:500 clamp(1.5rem,2.3vw,2.05rem)/1.1 var(--serif);letter-spacing:-.025em;color:#fff}
+.proof dd{margin-top:8px;font-size:.9rem;line-height:1.5;color:oklch(0.9 0.02 250)}
+
+/* ---------- the need: photo above, logo-blue field below ---------- */
+.vt{padding:0;background-color:var(--field);color:#fff}
+.vt h2{color:#fff}
+.vt-photo{position:relative;margin:0;height:clamp(240px,33vw,460px);overflow:hidden;background:var(--deep)}
+.vt-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.vt-photo figcaption{position:absolute;left:max(22px,calc((100vw - var(--wrap)) / 2));bottom:0;background:var(--field);padding:10px 16px 8px;margin-left:-16px;color:#fff}
+.vt-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);padding-block:clamp(48px,6vw,84px) clamp(44px,5vw,64px);align-items:start;row-gap:clamp(34px,4vw,52px)}
+.vt .big{font-size:clamp(5.2rem,12.4vw,10.2rem);margin-left:-.04em}
+.big-l{margin-top:26px;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.4;max-width:24em}
+.vt-copy p{margin-top:18px}
+.mk{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.mk > div{border-top:1px solid oklch(1 0 0 / .45);padding-top:16px}
+.mk dt{font:500 clamp(1.6rem,2.6vw,2.3rem)/1.1 var(--serif);letter-spacing:-.03em}
+.mk dd{margin-top:8px;font-size:.96rem;line-height:1.5}
+.vt-grid > .small{grid-column:1/-1;max-width:none;margin-top:-18px}
+.vt .small{color:#fff}
+
+/* ---------- technology: the lesion gauge ---------- */
+#technology{overflow:clip}
+.sig{margin:clamp(34px,4vw,52px) calc(50% - 50vw) 0}
+.sig-art{position:relative}
+.sig-art svg{display:block;width:100%;height:auto;max-width:none}
+.ice{transform-box:view-box;transform-origin:0 104px;transform:scaleY(.3);transition:transform 1.5s cubic-bezier(.16,1,.3,1);transition-delay:calc(.25s + var(--k) * .28s)}
+.sig.in .ice{transform:none}
+@media (prefers-reduced-motion:reduce){.ice{transform:none;transition:none}}
+.mm{position:absolute;left:max(22px,calc((100vw - var(--wrap)) / 2));font:500 .78rem/1 var(--mono);color:#fff;background-color:var(--deep);padding:5px 8px;margin-top:6px}
+.sig-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);color:#fff;padding:4px 0 30px;margin-top:-1px;position:relative}
+.sig-row p{text-align:center;padding:0 8px}
+.sig-row b{display:block;font:500 clamp(1.5rem,4.8vw,4.2rem)/1 var(--serif);letter-spacing:-.04em}
+.sig-row span{display:block;margin-top:8px;font-size:.9rem;line-height:1.35;color:var(--accent-lt)}
+.sig-cap{max-width:760px;margin:16px auto 0;text-align:center;font-size:.86rem;line-height:1.55;color:var(--text-mid)}
+.sys{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center;margin-top:clamp(44px,5.5vw,76px)}
+.sys figure{margin:0;background:#fff;padding:22px;align-self:stretch;display:flex;align-items:center;border:1px solid var(--tint-2)}
+.sys img{width:100%;height:auto}
+.ruled{list-style:none;margin-top:16px;border-top:1px solid var(--tint-2)}
+.ruled li{padding:12px 0;border-bottom:1px solid var(--tint-2);font-size:.96rem;line-height:1.5}
+.ruled b{color:var(--ink);font-weight:600}
+
+/* ---------- evidence ---------- */
+.ev{padding:0}
+.ev-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ev-photo{position:relative;margin:0;min-height:100%;overflow:hidden}
+.ev-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
+.ev-photo figcaption{position:absolute;left:0;bottom:0;background:var(--deep);color:#fff;padding:10px 16px}
+.ev-copy{padding:clamp(48px,5.5vw,84px) max(22px,calc((100vw - var(--wrap)) / 2)) clamp(44px,5vw,72px) clamp(28px,4.5vw,64px)}
+.sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent-lt)}
+.ev .big{font-size:clamp(7rem,15vw,12.6rem);color:#fff;margin:6px 0 0 -.05em}
+.ev h2{font-size:clamp(1.5rem,2.4vw,2.05rem);line-height:1.15;margin:26px 0 18px}
+.res{margin-top:24px;border-top:1px solid oklch(1 0 0 / .3)}
+.res > div{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid oklch(1 0 0 / .16);align-items:baseline}
+.res dt{font:500 1.3rem/1.2 var(--serif);letter-spacing:-.02em;color:var(--accent-lt)}
+.res dd{font-size:.95rem;line-height:1.5}
+.ev-low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:clamp(44px,5vw,72px) clamp(52px,6vw,88px);align-items:center}
+.ev-low h3{margin-bottom:18px}
+.ev .table-scroll{background:var(--deep-2);padding:0 18px;border-color:oklch(1 0 0 / .28);border-radius:0;border-width:1px 0}
+.ev table.fin{min-width:0}
+.ev table.fin thead th{background:transparent;color:oklch(0.88 0.03 250);font-weight:500;font-size:.86rem}
+.ev table.fin th,.ev table.fin td{padding:13px 8px 13px 0;border-color:oklch(1 0 0 / .16);color:#fff}
+.ev table.fin tbody th{font-weight:500}
+.ev table.fin td.num{font:500 1.5rem/1 var(--serif);color:#fff}
+table.fin th.num{text-align:right}
+.ev .small{color:oklch(0.88 0.02 250);margin-top:14px}
+blockquote{margin:0;padding:clamp(26px,3.4vw,44px);background-color:var(--field);color:#fff}
+blockquote p{font:400 clamp(1.3rem,2.05vw,1.75rem)/1.32 var(--serif);letter-spacing:-.012em}
+blockquote .by{margin-top:20px;font:400 .92rem/1.5 var(--sans);letter-spacing:0}
+blockquote .by b{display:block;font-weight:600}
+
+/* ---------- vCLAS Ultra ---------- */
+.ultra-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.ultra-photo{margin:0}
+.ultra-photo img{width:100%;height:auto;display:block}
+.ultra-photo figcaption{margin-top:10px;color:var(--text-mid)}
+.ultra-copy p:not(.eyebrow){margin-top:16px}
+.gen{margin-top:clamp(32px,4vw,52px);border-radius:0;border-color:var(--tint-2)}
+.gen table.fin{min-width:760px}
+.gen thead th{font-size:.84rem;font-weight:600}
+.gen tbody th{font:500 1.15rem/1.2 var(--serif);color:var(--ink);white-space:nowrap}
+.gen tbody td.num{font-family:var(--sans);font-size:1rem}
+.gen .hi th,.gen .hi td.num{color:#fff;background-color:var(--field)}
+.gen-n{margin-top:12px;max-width:none}
+
+/* ---------- milestones ---------- */
+.ms{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ms-copy{padding:clamp(52px,6vw,92px) clamp(28px,4.5vw,64px) clamp(52px,6vw,92px) max(22px,calc((100vw - var(--wrap)) / 2));align-self:center}
+.ms-photo{position:relative;margin:0;overflow:hidden;min-height:100%}
+.ms-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ms-photo figcaption{position:absolute;right:0;bottom:0;background:var(--deep);color:#fff;padding:10px 16px}
+.dated{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.dated li{display:grid;grid-template-columns:8.2rem minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.97rem;line-height:1.5}
+.dated time{font:500 .8rem/1.8 var(--mono);color:var(--accent-ink)}
+.dated .next{background-color:var(--field);color:#fff;padding:16px;margin:0 -16px;border:0}
+.dated .next time{color:#fff;line-height:1.5}
+
+/* ---------- leadership ---------- */
+.people{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:38px;text-align:center}
+.people img{width:min(190px,100%);height:auto;aspect-ratio:1;border-radius:50%;margin-inline:auto;display:block}
+.people h3{margin-top:16px;font-size:1.2rem}
+.people p{margin-top:4px;font-size:.9rem;line-height:1.45;color:var(--text-mid)}
+.board{max-width:860px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--tint-2);text-align:center}
+.board h3{font-size:1.1rem} .board p{margin:8px auto 0;max-width:none}
+.ld{padding-block:clamp(52px,6vw,84px)}
+
+/* ---------- investors ---------- */
+.inv{padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.inv-field{background-color:var(--field);color:#fff;padding:clamp(52px,6vw,88px) clamp(28px,4vw,56px) clamp(52px,6vw,88px) max(22px,calc((100vw - var(--wrap)) / 2))}
+.inv-data{padding:clamp(52px,6vw,88px) max(22px,calc((100vw - var(--wrap)) / 2)) clamp(52px,6vw,88px) clamp(28px,4.5vw,64px)}
+.inv-field h2{color:#fff;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1}
+.inv-ctas{display:grid;gap:10px;margin-top:30px}
+.inv-ctas .btn{justify-content:space-between}
+address{font-style:normal;display:grid;gap:3px;margin-top:34px;padding-top:20px;border-top:1px solid oklch(1 0 0 / .4);font-size:.94rem;line-height:1.5}
+address a{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.facts,.news{margin-top:14px;border-top:1px solid var(--line)}
+.facts > div,.news li{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.5}
+.facts dt{color:var(--text-mid)} .facts dd{color:var(--ink);font-weight:500}
+.inv-data h3 + .facts{margin-bottom:34px}
+.news{list-style:none}
+.news time{font:500 .8rem/1.8 var(--mono);color:var(--text-mid)}
+.news a{color:var(--ink);text-decoration:underline;text-decoration-color:oklch(0.572 0.142 244.4 / .5);text-underline-offset:3px}
+.news a:hover{color:var(--accent-ink);text-decoration-color:currentColor}
+
+/* ---------- footnotes + footer ---------- */
+.fn{font-size:.62em;line-height:0;margin-left:1px}
+.fn a{color:var(--accent-ink);font-family:var(--mono);font-weight:500;padding:0 1px;text-decoration:none}
+.fn a:hover{text-decoration:underline}
+.fn.sep::before{content:',';margin-right:1px}
+.hero .fn a,.sec-dark .fn a,footer .fn a{color:var(--accent-lt)}
+.vt .fn a,.sec-dark blockquote .fn a,.dated .next .fn a,.inv-field .fn a{color:#fff}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:30px}
+.foot-logo{width:170px;height:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.footer-links a{color:#fff;font-size:.9rem;text-decoration:underline;text-decoration-color:oklch(1 0 0 / .3);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.sources-wrap{max-width:900px;padding-top:22px;border-top:1px solid var(--line-d)}
+.sources-h{font:500 1.15rem var(--serif);color:#fff;margin-bottom:10px}
+.sources{padding-left:1.6em;font-size:.82rem;line-height:1.6;color:oklch(0.86 0.02 250)}
+.sources li{margin-bottom:6px;scroll-margin-top:110px}
+.sources a{color:#fff;text-decoration:underline;text-decoration-color:oklch(1 0 0 / .3)}
+.sources li:target{outline:2px solid var(--accent-lt);outline-offset:4px}
+.vt :focus-visible,.hero :focus-visible,.inv-field :focus-visible,blockquote :focus-visible{outline-color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-grid,.vt-grid,.sys,.ev-split,.ev-low,.ultra-grid,.ms,.inv{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{padding:40px 22px 0}
+  .hero-art{min-height:0;aspect-ratio:1/1;max-height:560px;width:100%}
+  .hero-art svg{width:min(760px,150%)} .hero-art img{width:min(520px,104%)}
+  .hero-art figcaption{left:22px;right:22px;bottom:10px;max-width:none;text-align:left}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof > div{padding:18px 16px 20px 0} .proof > div:nth-child(odd){border-left:0;padding-left:0}
+  .proof > div:nth-child(n+3){border-top:1px solid oklch(1 0 0 / .16)}
+  .ev-photo{min-height:0;aspect-ratio:4/3} .ms-photo{min-height:0;aspect-ratio:1/1;order:-1}
+  .ev-copy,.ms-copy,.inv-field,.inv-data{padding:48px 22px}
+  .ultra-copy{order:-1}
+  .mk{grid-template-columns:minmax(0,1fr);gap:18px}
+  .people{grid-template-columns:1fr 1fr;gap:28px 16px}
+}
+@media (max-width:520px){
+  .facts > div,.news li,.dated li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .res > div{grid-template-columns:6rem minmax(0,1fr)}
+  .gen table.fin{min-width:600px} .gen table.fin th,.gen table.fin td{padding:12px 10px;font-size:.88rem} .gen tbody th{font-size:1.02rem}
+  .sig-row span{font-size:.84rem} .mm{font-size:.7rem;left:6px;padding:2px 4px;margin-top:2px}
+  .vt-photo img{object-position:78% 42%}
+  .vt-photo figcaption{left:0;right:0;margin:0;padding:10px 22px}
+  .hero .cta-row .btn{width:100%;justify-content:space-between}
+}
+
+#technology{padding-top:clamp(52px,6vw,76px)}
+
+.site-nav .arw{font-size:0} .site-nav .arw::after{content:"\2192";font-size:.875rem}
+/* mc:surface */
+/* ===== Adagio surface system, derived from the signature: ice grows downward from the surface in fronts.
+   Motifs: (1) the FRONT, concentric arcs spreading from a top edge, on navy and blue stock;
+   (2) the 22px DEPTH GAUGE (1 mm in the lesion drawing), blind white on tint, printed on white.
+   Washes first (on top), ruling last. Nothing is drawn behind table cells. ===== */
+.hero{background-color:var(--deep);background-image:
+  radial-gradient(46% 62% at 74% 40%,oklch(0.40 0.10 258 / .55),oklch(0.262 0.062 262 / 0) 72%),
+  linear-gradient(to bottom,oklch(0.262 0.062 262 / 0) 60%,oklch(0.195 0.050 262 / .75))}
+.sec-dark{background-color:var(--deep);background-image:
+  linear-gradient(to bottom,oklch(0.195 0.050 262 / .7),oklch(0.262 0.062 262 / 0) 420px),
+  repeating-radial-gradient(ellipse 60% 34% at 78% 100%,transparent 0 43px,var(--sheet-neg) 43px 44px)}
+.vt,.inv-field{background-image:
+  radial-gradient(70% 90% at 0 0,oklch(0.40 0.11 250 / .5),oklch(0.40 0.11 250 / 0) 70%),
+  repeating-radial-gradient(ellipse 70% 60% at 10% 0,transparent 0 43px,oklch(1 0 0 / .045) 43px 44px)}
+blockquote{background-image:repeating-radial-gradient(ellipse 80% 70% at 50% 0,transparent 0 43px,oklch(1 0 0 / .045) 43px 44px)}
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 262 / 0) 260px),
+  repeating-linear-gradient(to bottom,transparent 0 21px,oklch(0.30 0.04 262 / .022) 21px 22px)}
+.sec-tint{background-color:var(--tint);background-image:
+  repeating-linear-gradient(to bottom,transparent 0 109px,var(--blind-k) 109px 110px),
+  repeating-linear-gradient(to bottom,transparent 0 21px,var(--blind) 21px 22px)}
+.gen.table-scroll{background-color:var(--card)}
+@media print{.hero,.sec-dark,.vt,.inv-field,.sec-white,.sec-tint,blockquote{background-image:none}}
+@media (forced-colors:active){.vt,.inv-field,blockquote{forced-color-adjust:auto}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Adagio Medical Holdings, Inc. Official investor relations: <a href="https://investors.adagiomedical.com" target="_blank" rel="noopener">investors.adagiomedical.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Adagio Medical" width="586" height="216"></span><span class="nav-tick">Nasdaq: ADGM</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#vt">The need</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#ultra">vCLAS Ultra</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0002006986&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926095987/tm2623192d1_ex99-1.htm" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero" aria-labelledby="hero-h">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Nasdaq: ADGM &middot; Catheter ablation</p>
+      <h1 id="hero-h">Purpose-built for ventricular tachycardia</h1>
+      <p class="lead">Ventricular tachycardia (VT) is a rapid, potentially fatal heart rhythm. Adagio Medical's vCLAS<span class="tm">&#8482;</span> Ventricular Ablation System is designed to treat it with extreme cold, delivered by catheter from inside the heart, with no irrigation required.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="cta-row">
+        <a class="btn btn-white" href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926095987/tm2623192d1_ex99-1.htm" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926127671/adgm-ex99d1.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <svg id="hero-motif" viewBox="0 0 900 900" aria-hidden="true" focusable="false">
+<path class="motif-ray" style="--i:0" d="M712.9 448.3L772.2 454.7L910.6 447.1L772.1 441.2Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:7" d="M730.3 464.0L753.2 468.5L807.2 467.9L753.5 461.9Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:1" d="M727.5 482.1L760.3 490.9L838.8 494.9L761.4 480.9Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:8" d="M704.4 500.0L718.5 505.3L753.2 509.6L719.5 500.4Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:2" d="M734.2 525.3L772.8 542.8L868.9 561.0L776.4 529.2Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:9" d="M720.6 538.9L750.4 552.3L823.4 572.6L752.5 545.7Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:3" d="M703.1 555.7L761.3 585.8L904.3 639.6L765.5 575.8Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:10" d="M717.1 576.3L736.2 588.5L784.9 608.4L738.7 583.4Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:4" d="M678.1 577.8L707.4 601.4L786.2 638.4L713.5 590.5Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:11" d="M668.1 599.3L681.0 611.9L716.9 632.8L684.5 606.8Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:5" d="M665.9 617.4L701.1 651.2L793.8 716.5L707.4 643.0Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:12" d="M647.2 617.5L664.9 635.9L711.9 672.5L668.2 632.0Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:6" d="M643.7 646.2L675.9 688.7L767.7 771.8L685.7 679.0Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:0" d="M631.9 658.7L644.2 677.9L681.3 715.4L649.2 673.5Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:7" d="M623.0 680.5L640.6 712.6L695.7 777.4L648.9 706.4Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:1" d="M605.0 683.4L613.5 701.0L640.9 737.3L618.0 698.1Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:8" d="M582.7 684.3L604.1 735.8L673.8 845.1L615.9 729.1Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:2" d="M575.1 695.2L586.0 724.0L621.5 786.1L592.0 720.9Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:9" d="M559.8 705.9L573.8 751.9L622.6 852.3L583.4 747.8Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:3" d="M541.9 726.3L547.0 750.7L568.0 804.7L552.4 748.9Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:10" d="M516.5 712.1L520.5 754.7L551.1 848.9L533.2 751.5Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:4" d="M504.2 727.4L504.2 744.8L515.1 783.1L510.7 743.5Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:11" d="M485.5 747.3L485.5 795.0L504.2 904.2L496.6 793.7Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:5" d="M465.4 708.3L464.6 738.5L471.4 808.6L469.8 738.2Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:12" d="M448.4 751.7L440.4 814.1L447.3 960.0L455.7 814.1Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:6" d="M434.2 723.3L429.5 748.6L429.3 808.3L436.0 749.0Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:0" d="M418.5 725.4L409.6 760.0L405.2 842.5L419.5 761.1Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:7" d="M403.0 704.4L397.2 722.5L391.6 766.1L402.1 723.4Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:1" d="M384.2 709.2L366.6 752.1L346.5 858.0L379.3 755.4Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:8" d="M363.2 694.8L351.0 719.9L332.3 782.0L357.0 722.0Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:2" d="M336.0 723.9L306.7 779.3L256.0 916.0L317.3 783.7Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:9" d="M328.0 689.5L314.9 709.2L292.4 759.3L319.6 711.6Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:3" d="M303.0 707.7L274.1 743.8L227.3 840.3L286.6 751.0Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:10" d="M306.0 671.4L294.9 682.9L277.5 715.4L300.1 686.3Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:4" d="M282.7 672.4L248.9 708.6L184.1 803.6L257.3 714.9Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:11" d="M282.7 644.0L262.9 663.2L223.0 713.4L266.7 666.5Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:5" d="M251.5 650.4L200.7 691.4L99.1 804.2L211.0 701.6Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:12" d="M238.4 633.0L217.2 646.9L175.1 687.8L221.6 652.0Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:6" d="M243.9 606.1L205.1 629.3L124.3 696.7L211.0 637.1Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:0" d="M202.0 612.1L184.6 620.1L149.0 646.7L187.7 624.8Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:7" d="M212.9 588.1L173.8 603.2L93.4 657.7L180.5 614.7Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:1" d="M217.3 563.4L194.2 571.1L144.9 598.6L196.9 576.7Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:8" d="M207.7 553.4L156.6 569.7L43.8 623.3L160.5 579.0Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:2" d="M208.9 536.2L188.0 541.0L141.8 560.2L189.7 545.7Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:9" d="M187.6 524.4L153.7 527.3L80.3 554.8L157.2 539.6Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:3" d="M170.5 501.7L154.9 501.2L120.5 510.9L156.1 507.7Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:10" d="M180.7 487.9L134.8 489.2L30.0 509.1L136.2 499.3Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:4" d="M155.9 473.3L122.9 472.9L46.7 481.9L123.4 478.8Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:11" d="M171.7 450.3L123.2 443.5L9.6 450.5L123.2 457.3Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:5" d="M178.6 436.1L156.5 431.7L104.4 432.3L156.2 438.2Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:12" d="M189.3 412.5L156.9 403.1L79.0 396.7L155.5 412.5Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:6" d="M176.0 390.9L161.7 385.0L126.3 380.1L160.6 390.2Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:0" d="M201.6 383.0L156.8 364.3L46.3 341.2L153.4 376.7Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:7" d="M171.7 350.1L144.6 336.6L77.3 316.3L142.2 343.4Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:1" d="M197.0 347.7L152.5 324.2L41.9 285.1L148.6 333.8Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:8" d="M199.7 323.5L177.3 309.1L121.0 283.7L174.8 314.0Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:2" d="M218.6 318.3L183.8 291.0L91.5 245.9L177.3 302.3Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:9" d="M207.4 281.7L193.8 268.0L155.3 245.5L189.8 273.7Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:3" d="M221.9 270.8L191.1 239.8L108.0 181.3L184.5 248.2Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:10" d="M245.3 270.3L229.2 252.6L185.8 218.0L225.7 256.6Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:4" d="M256.7 263.2L224.1 222.3L132.3 142.9L214.7 232.0Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:11" d="M253.8 223.1L240.9 202.8L201.9 163.2L235.5 207.5Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:5" d="M270.3 208.0L247.5 168.0L179.3 85.5L238.6 174.6Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:12" d="M301.1 229.4L294.4 215.0L271.8 186.0L290.2 217.8Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:6" d="M314.8 221.6L295.2 175.5L230.3 78.8L283.8 182.2Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:0" d="M323.5 183.9L314.7 157.1L283.4 99.5L308.3 160.1Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:7" d="M339.4 178.9L326.2 131.8L278.2 28.8L316.0 136.0Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:1" d="M355.9 167.4L350.3 141.4L328.0 83.7L344.8 143.2Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:8" d="M380.5 180.8L378.0 144.9L350.9 66.3L365.2 148.2Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:2" d="M399.8 183.4L399.5 164.1L388.1 121.1L393.2 165.3Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:9" d="M418.8 177.6L418.7 131.1L401.3 24.4L408.5 132.3Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:3" d="M435.7 161.0L437.3 135.8L431.6 77.4L431.7 136.1Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:10" d="M446.5 187.1L452.5 123.0L443.6 -26.5L438.7 123.2Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:4" d="M470.1 188.0L475.3 161.6L476.9 98.9L468.9 161.1Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:11" d="M492.3 166.9L503.0 130.4L510.8 42.4L492.7 128.8Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:5" d="M501.6 193.1L506.9 179.4L511.1 145.8L502.0 178.4Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:12" d="M528.7 175.2L548.7 130.8L572.9 20.6L535.2 126.9Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:6" d="M542.8 190.1L556.6 161.4L578.3 90.5L550.2 159.1Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:0" d="M554.6 205.7L579.6 160.2L622.5 47.1L570.2 156.2Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:7" d="M566.3 209.6L579.5 188.4L602.5 134.9L574.8 186.1Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:1" d="M585.6 210.4L608.4 183.4L642.8 109.3L597.0 176.9Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:8" d="M604.6 225.9L616.9 213.7L636.8 179.1L611.6 210.1Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:2" d="M631.9 214.4L664.6 181.0L726.7 91.6L655.9 174.3Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:9" d="M637.1 243.0L658.3 223.7L700.9 172.4L654.2 220.0Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:3" d="M631.8 268.5L675.5 234.1L762.3 138.2L666.3 224.9Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:10" d="M640.7 278.9L662.5 263.5L706.7 219.7L658.4 258.8Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:4" d="M668.4 278.3L705.1 256.0L780.3 190.3L698.8 247.9Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:11" d="M675.6 299.9L691.5 292.4L723.9 267.8L688.7 288.1Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:5" d="M703.2 304.5L742.7 289.9L823.3 235.5L735.7 277.7Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:12" d="M690.1 332.2L715.0 323.6L768.3 293.9L712.1 317.8Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:6" d="M709.1 345.6L764.5 329.1L887.3 273.9L760.5 319.1Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:0" d="M733.0 356.9L756.5 352.2L808.2 332.1L754.7 346.7Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:7" d="M720.0 378.8L760.3 375.1L848.7 344.9L756.8 362.2Z" fill="#007ec5"/>
+<path class="motif-ray" style="--i:1" d="M721.9 397.9L739.6 397.8L779.1 386.9L738.4 391.4Z" fill="#68a4d9"/>
+<path class="motif-ray" style="--i:8" d="M746.7 410.7L798.0 409.6L915.2 388.4L796.5 398.5Z" fill="#cfe8fb"/>
+<path class="motif-ray" style="--i:2" d="M748.9 434.5L775.0 436.1L835.4 430.0L774.7 430.2Z" fill="#007ec5"/>
+      </svg>
+      <img src="img/hero-frost.webp" alt="Three vCLAS catheters glowing with frost as cold vapor rises from their tips" width="1100" height="1100" fetchpriority="high">
+      <figcaption>vCLAS<span class="tm">&#8482;</span> catheters, Adagio investor presentation, August 2026. Investigational in the United States.</figcaption>
+    </figure>
+  </div>
+  <dl class="proof">
+    <div><dt>84%</dt><dd>of patients free from defibrillator shock at six months in the FULCRUM-VT pivotal trial<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></dd></div>
+    <div><dt>209</dt><dd>patients enrolled at 20 centers in the United States and Canada<sup class="fn"><a href="#fn-3">3</a></sup></dd></div>
+    <div><dt>Breakthrough</dt><dd>Device designation granted by the FDA in April 2025<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></dd></div>
+    <div><dt>PMA submitted</dt><dd>Premarket Approval application sent in May 2026 and under FDA review<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></dd></div>
+  </dl>
+</section>
+
+<section id="vt" class="vt" aria-labelledby="vt-h">
+  <figure class="vt-photo">
+    <img src="img/ep-lab.jpg" alt="A physician in an electrophysiology lab facing a wall of monitors, with the Adagio console showing a temperature curve during a freeze" width="2000" height="786" loading="lazy">
+    <figcaption>An ablation procedure with the Adagio console at right. Adagio Medical, adagiomedical.com</figcaption>
+  </figure>
+  <div class="wrap vt-grid">
+    <div class="vt-num">
+      <p class="big">300,000</p>
+      <p class="big-l">deaths a year in the United States, approximately, from sudden cardiac death associated with VT<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <div class="vt-copy">
+      <h2 id="vt-h">Few of the patients eligible for VT ablation receive it</h2>
+      <p class="reveal">First-line drugs for VT are often toxic and poorly tolerated. An implanted defibrillator guards against sudden death, but patients remain vulnerable to repeat episodes and to shocks that can reduce their quality of life. The radiofrequency catheters used to ablate VT today were primarily designed and approved for a different condition, atrial fibrillation.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <dl class="mk reveal">
+      <div><dt>$5.8 billion</dt><dd>estimated total addressable market for VT ablation worldwide</dd></div>
+      <div><dt>1.6 million</dt><dd>patients eligible for ablation each year worldwide, including 200,000 in the United States</dd></div>
+      <div><dt>About 6%</dt><dd>of that market treated today, at roughly 100,000 VT ablations a year</dd></div>
+    </dl>
+    <p class="small">Market estimates as stated in Adagio's 2025 Form 10-K, which puts about 730,000 of those eligible patients in the group with VT due to structural heart disease.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+  </div>
+</section>
+
+<section id="technology" class="sec-white" aria-labelledby="technology-h">
+  <div class="wrap">
+    <div class="spine">
+      <h2 id="technology-h">The longer the freeze, the deeper the lesion</h2>
+      <p class="lead">Adagio's ultra-low temperature ablation (ULTA) technology runs nitrogen at about &minus;196&deg;C through the catheter.<sup class="fn"><a href="#fn-1">1</a></sup> Depth follows freeze time, so physicians can titrate each lesion while working entirely inside the heart.<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></p>
+    </div>
+    <div class="sig reveal" data-viz role="img" aria-label="Cross-section of the heart wall with the ablation element resting on its inner surface. Lesion depth by freeze time: 60 seconds reaches 4.5 millimeters, 120 seconds reaches 7.5 millimeters, 180 seconds reaches 10 millimeters.">
+      <div class="sig-art">
+<svg viewBox="0 0 1140 360" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+<defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a9d3f2"/><stop offset="1" stop-color="#007ec5"/></linearGradient><linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a80"/><stop offset="1" stop-color="#142340"/></linearGradient><linearGradient id="tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset=".5" stop-color="#cfe0f0"/><stop offset="1" stop-color="#8fa9c6"/></linearGradient>
+<clipPath id="cp0"><path d="M29.2 104C42.1 224.0 337.9 224.0 350.8 104Z"/></clipPath>
+<clipPath id="cp1"><path d="M402.0 104C415.4 304.0 724.6 304.0 738.0 104Z"/></clipPath>
+<clipPath id="cp2"><path d="M776.0 104C789.9 370.7 1110.1 370.7 1124.0 104Z"/></clipPath>
+</defs>
+<rect x="0" y="104" width="1140" height="256" fill="url(#wallg)"/>
+<g fill="none" stroke="#9fc4ea" stroke-opacity=".2" stroke-width="1.5">
+<path d="M-10 126C180 115 380 137 570 126S960 115 1150 130"/>
+<path d="M-10 156C180 142 380 170 570 156S960 142 1150 160"/>
+<path d="M-10 186C180 173 380 199 570 186S960 173 1150 190"/>
+<path d="M-10 216C180 207 380 225 570 216S960 207 1150 220"/>
+<path d="M-10 246C180 237 380 255 570 246S960 237 1150 250"/>
+<path d="M-10 276C180 265 380 287 570 276S960 265 1150 280"/>
+<path d="M-10 306C180 298 380 314 570 306S960 298 1150 310"/>
+<path d="M-10 336C180 327 380 345 570 336S960 327 1150 340"/>
+<path d="M-10 366C180 358 380 374 570 366S960 358 1150 370"/>
+</g>
+<g class="ice" style="--k:0"><path d="M29.2 104C42.1 224.0 337.9 224.0 350.8 104Z" fill="url(#ice)"/><g clip-path="url(#cp0)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6" fill="none">
+<path d="M46 104L29 146M39 122l-6 4M39 122l6 4M35 132l-6 4M35 132l6 4"/>
+<path d="M62 104L45 152M55 124l-6 5M55 124l6 5M51 136l-6 5M51 136l6 5"/>
+<path d="M78 104L61 158M71 126l-7 6M71 126l7 6M67 139l-7 6M67 139l7 6"/>
+<path d="M94 104L84 139M90 119l-5 4M90 119l5 4M88 127l-5 4M88 127l5 4"/>
+<path d="M110 104L98 158M105 127l-7 6M105 127l7 6M102 140l-7 6M102 140l7 6"/>
+<path d="M126 104L116 159M122 127l-7 6M122 127l7 6M119 140l-7 6M119 140l7 6"/>
+<path d="M142 104L137 144M140 121l-5 4M140 121l5 4M138 131l-5 4M138 131l5 4"/>
+<path d="M158 104L152 171M155 132l-9 7M155 132l9 7M154 148l-9 7M154 148l9 7"/>
+<path d="M174 104L171 177M173 135l-10 8M173 135l10 8M172 152l-10 8M172 152l10 8"/>
+<path d="M190 104L190 153M190 124l-6 5M190 124l6 5M190 136l-6 5M190 136l6 5"/>
+<path d="M206 104L209 177M207 135l-9 8M207 135l9 8M208 152l-9 8M208 152l9 8"/>
+<path d="M222 104L227 155M224 125l-7 5M224 125l7 5M225 138l-7 5M225 138l7 5"/>
+<path d="M238 104L245 156M241 126l-7 5M241 126l7 5M243 138l-7 5M243 138l7 5"/>
+<path d="M254 104L266 169M259 131l-8 7M259 131l8 7M262 147l-8 7M262 147l8 7"/>
+<path d="M270 104L283 161M275 128l-7 6M275 128l7 6M279 142l-7 6M279 142l7 6"/>
+<path d="M286 104L296 140M290 119l-5 4M290 119l5 4M292 128l-5 4M292 128l5 4"/>
+<path d="M302 104L315 145M307 121l-5 4M307 121l5 4M311 131l-5 4M311 131l5 4"/>
+<path d="M318 104L333 145M324 121l-5 4M324 121l5 4M328 131l-5 4M328 131l5 4"/>
+<path d="M334 104L348 138M340 118l-4 4M340 118l4 4M343 127l-4 4M343 127l4 4"/>
+</g>
+</g>
+<path d="M310 74C366 74 386 46 396 -24" fill="none" stroke="#1b3768" stroke-width="46"/><path d="M316 62C358 62 374 40 384 -24" fill="none" stroke="#7f9cc8" stroke-opacity=".55" stroke-width="5"/>
+<rect x="40" y="44" width="300" height="60" rx="30" fill="url(#tube)"/>
+<rect x="78" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="108" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="138" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="168" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="198" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="228" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="258" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="288" y="44" width="8" height="60" fill="#5e7da3"/>
+<g class="ice" style="--k:1"><path d="M402.0 104C415.4 304.0 724.6 304.0 738.0 104Z" fill="url(#ice)"/><g clip-path="url(#cp1)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6" fill="none">
+<path d="M426 104L405 156M417 126l-7 5M417 126l7 5M412 138l-7 5M412 138l7 5"/>
+<path d="M442 104L420 164M433 129l-8 6M433 129l8 6M428 144l-8 6M428 144l8 6"/>
+<path d="M458 104L432 185M447 138l-11 8M447 138l11 8M441 158l-11 8M441 158l11 8"/>
+<path d="M474 104L460 157M468 126l-7 5M468 126l7 5M465 139l-7 5M465 139l7 5"/>
+<path d="M490 104L472 186M482 138l-11 9M482 138l11 9M478 158l-11 9M478 158l11 9"/>
+<path d="M506 104L492 184M500 138l-10 8M500 138l10 8M497 157l-10 8M497 157l10 8"/>
+<path d="M522 104L514 165M519 129l-8 6M519 129l8 6M517 144l-8 6M517 144l8 6"/>
+<path d="M538 104L531 185M535 138l-11 8M535 138l11 8M533 157l-11 8M533 157l11 8"/>
+<path d="M554 104L549 206M552 147l-13 11M552 147l13 11M551 171l-13 11M551 171l13 11"/>
+<path d="M570 104L570 203M570 146l-13 10M570 146l13 10M570 169l-13 10M570 169l13 10"/>
+<path d="M586 104L589 173M587 133l-9 7M587 133l9 7M588 149l-9 7M588 149l9 7"/>
+<path d="M602 104L613 222M606 154l-15 12M606 154l15 12M609 182l-15 12M609 182l15 12"/>
+<path d="M618 104L632 206M624 147l-13 11M624 147l13 11M627 172l-13 11M627 172l13 11"/>
+<path d="M634 104L653 211M642 149l-14 11M642 149l14 11M647 175l-14 11M647 175l14 11"/>
+<path d="M650 104L663 164M656 129l-8 6M656 129l8 6M659 143l-8 6M659 143l8 6"/>
+<path d="M666 104L683 168M673 131l-8 7M673 131l8 7M677 146l-8 7M677 146l8 7"/>
+<path d="M682 104L698 155M689 125l-7 5M689 125l7 5M693 138l-7 5M693 138l7 5"/>
+<path d="M698 104L727 184M710 137l-10 8M710 137l10 8M717 156l-10 8M717 156l10 8"/>
+<path d="M714 104L736 159M723 127l-7 6M723 127l7 6M729 140l-7 6M729 140l7 6"/>
+</g>
+<path d="M409.2 104C422.1 224.0 717.9 224.0 730.8 104Z" fill="none" stroke="#12305c" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 7"/>
+</g>
+<path d="M690 74C746 74 766 46 776 -24" fill="none" stroke="#1b3768" stroke-width="46"/><path d="M696 62C738 62 754 40 764 -24" fill="none" stroke="#7f9cc8" stroke-opacity=".55" stroke-width="5"/>
+<rect x="420" y="44" width="300" height="60" rx="30" fill="url(#tube)"/>
+<rect x="458" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="488" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="518" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="548" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="578" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="608" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="638" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="668" y="44" width="8" height="60" fill="#5e7da3"/>
+<g class="ice" style="--k:2"><path d="M776.0 104C789.9 370.7 1110.1 370.7 1124.0 104Z" fill="url(#ice)"/><g clip-path="url(#cp2)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6" fill="none">
+<path d="M806 104L780 169M795 131l-9 7M795 131l9 7M789 147l-9 7M789 147l9 7"/>
+<path d="M822 104L791 190M809 140l-11 9M809 140l11 9M802 161l-11 9M802 161l11 9"/>
+<path d="M838 104L800 224M822 154l-16 12M822 154l16 12M813 183l-16 12M813 183l16 12"/>
+<path d="M854 104L821 224M840 155l-16 13M840 155l16 13M833 184l-16 13M833 184l16 13"/>
+<path d="M870 104L850 194M862 142l-12 9M862 142l12 9M857 163l-12 9M857 163l12 9"/>
+<path d="M886 104L870 190M879 140l-11 9M879 140l11 9M876 161l-11 9M876 161l11 9"/>
+<path d="M902 104L882 250M894 165l-19 15M894 165l19 15M889 200l-19 15M889 200l19 15"/>
+<path d="M918 104L907 230M913 157l-16 13M913 157l16 13M911 187l-16 13M911 187l16 13"/>
+<path d="M934 104L928 246M931 164l-18 15M931 164l18 15M930 198l-18 15M930 198l18 15"/>
+<path d="M950 104L950 201M950 145l-13 10M950 145l13 10M950 168l-13 10M950 168l13 10"/>
+<path d="M966 104L970 195M968 142l-12 9M968 142l12 9M969 164l-12 9M969 164l12 9"/>
+<path d="M982 104L994 239M987 161l-18 14M987 161l18 14M990 193l-18 14M990 193l18 14"/>
+<path d="M998 104L1013 214M1004 150l-14 11M1004 150l14 11M1008 177l-14 11M1008 177l14 11"/>
+<path d="M1014 104L1029 185M1020 138l-11 8M1020 138l11 8M1024 157l-11 8M1024 157l11 8"/>
+<path d="M1030 104L1060 238M1043 160l-17 14M1043 160l17 14M1050 193l-17 14M1050 193l17 14"/>
+<path d="M1046 104L1075 213M1058 150l-14 11M1058 150l14 11M1065 176l-14 11M1065 176l14 11"/>
+<path d="M1062 104L1098 217M1077 152l-15 12M1077 152l15 12M1086 179l-15 12M1086 179l15 12"/>
+<path d="M1078 104L1102 171M1088 132l-9 7M1088 132l9 7M1094 148l-9 7M1094 148l9 7"/>
+<path d="M1094 104L1136 208M1112 148l-14 11M1112 148l14 11M1122 173l-14 11M1122 173l14 11"/>
+</g>
+<path d="M789.2 104C802.1 224.0 1097.9 224.0 1110.8 104Z" fill="none" stroke="#12305c" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 7"/>
+<path d="M782.0 104C795.4 304.0 1104.6 304.0 1118.0 104Z" fill="none" stroke="#12305c" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 7"/>
+</g>
+<path d="M1070 74C1126 74 1146 46 1156 -24" fill="none" stroke="#1b3768" stroke-width="46"/><path d="M1076 62C1118 62 1134 40 1144 -24" fill="none" stroke="#7f9cc8" stroke-opacity=".55" stroke-width="5"/>
+<rect x="800" y="44" width="300" height="60" rx="30" fill="url(#tube)"/>
+<rect x="838" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="868" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="898" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="928" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="958" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="988" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="1018" y="44" width="8" height="60" fill="#5e7da3"/>
+<rect x="1048" y="44" width="8" height="60" fill="#5e7da3"/>
+<path d="M0 104H1140" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>
+<path d="M0 204H1140" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 8"/>
+<path d="M0 304H1140" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 8"/>
+</svg>
+        <span class="mm" style="top:56.67%">5 mm</span>
+        <span class="mm" style="top:84.44%">10 mm</span>
+      </div>
+      <div class="sig-row">
+        <p><b>4.5 mm</b><span>60-second freezes</span></p>
+        <p><b>7.5 mm</b><span>120-second freezes</span></p>
+        <p><b>10 mm</b><span>180-second freezes</span></p>
+      </div>
+    </div>
+    <p class="sig-cap">Study guidance for lesion depth by freeze duration, in a freeze-thaw-freeze cycle. Depth, the 15 mm ablation element and the 9 French catheter share one scale. Lesion width is illustrative.<sup class="fn"><a href="#fn-11">11</a></sup></p>
+    <div class="sys">
+      <figure><img src="img/system.jpg" alt="The Adagio cryoablation console beside three vCLAS catheters in different curves, with the 15 millimeter ablation element marked" width="780" height="450" loading="lazy"></figure>
+      <div class="sys-copy reveal">
+        <h3>The vCLAS<span class="tm">&#8482;</span> Ventricular Ablation System</h3>
+        <ul class="ruled">
+          <li><b>Depth where it counts.</b> Adagio's August 2026 presentation puts ULTA lesions at 2.1 times the depth of radiofrequency in healthy tissue and 2.6 times in scar.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></li>
+          <li><b>No irrigation required.</b> Irrigated radiofrequency catheters add fluid, a particular risk for patients with structural heart disease.<sup class="fn"><a href="#fn-1">1</a></sup></li>
+          <li><b>Protected.</b> 85 issued patents and 25 applications across the United States, Europe, Japan, China and other markets.<sup class="fn"><a href="#fn-1">1</a></sup></li>
+          <li><b>CE Marked</b> in Europe since March 2024.<sup class="fn"><a href="#fn-2">2</a></sup></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="sec-dark ev" aria-labelledby="evidence-h">
+  <div class="ev-split">
+    <figure class="ev-photo">
+      <img src="img/lab-team.jpg" alt="Two clinicians in blue surgical gowns, caps and masks handling a catheter during a procedure" width="1049" height="1393" loading="lazy">
+      <figcaption>In the electrophysiology lab. Adagio Medical, adagiomedical.com</figcaption>
+    </figure>
+    <div class="ev-copy">
+      <p class="eyebrow">FULCRUM-VT pivotal trial</p>
+      <p class="big">84%</p>
+      <h2 id="evidence-h">of patients were free from defibrillator shock six months after ablation</h2>
+      <p>FULCRUM-VT enrolled 209 patients with VT that drugs had failed to control. Six-month results from the single-arm trial met its safety and effectiveness endpoints and were presented in a late-breaking session at Heart Rhythm Society 2026.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <dl class="res">
+        <div><dt>98%</dt><dd>of targeted VTs could not be induced at the end of the procedure</dd></div>
+        <div><dt>59%</dt><dd>of patients free from any VT recurrence at six months</dd></div>
+        <div><dt>Over 80%</dt><dd>fewer patients shocked than in the equivalent period before ablation</dd></div>
+        <div><dt>72%</dt><dd>stopped amiodarone or reduced the dose at six months</dd></div>
+        <div><dt>2.4%</dt><dd>protocol-defined major adverse events<sup class="fn"><a href="#fn-3">3</a></sup></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap ev-low">
+    <div>
+      <h3>Equivalent results in both kinds of heart muscle disease</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Six-month results by type of cardiomyopathy">
+        <table class="fin">
+          <thead><tr><th scope="col">At six months</th><th scope="col" class="num">Ischemic</th><th scope="col" class="num">Non-ischemic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Free from shock</th><td class="num">84%</td><td class="num">85%</td></tr>
+            <tr><th scope="row">Free from shock or pacing therapy</th><td class="num">61%</td><td class="num">63%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Targets in non-ischemic disease tend to lie deeper in the heart wall, where they are harder to reach from inside the heart with currently approved technology.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+    <blockquote>
+      <p>&ldquo;The FULCRUM-VT results are quite encouraging for the broad use of this technology as a long-term solution for patients suffering from VT.&rdquo;</p>
+      <p class="by"><b>Dr. Atul Verma</b>Director, Division of Cardiology, McGill University Health Centre<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </blockquote>
+  </div>
+</section>
+
+<section id="ultra" class="sec-tint" aria-labelledby="ultra-h">
+  <div class="wrap">
+    <div class="ultra-grid">
+      <figure class="ultra-photo">
+        <img src="img/test-freeze.jpg" alt="Gloved hands holding a catheter tip in a bowl of saline as ice forms on it, beside the Adagio console screen reading Freeze" width="1012" height="588" loading="lazy">
+        <figcaption>A test freeze in saline with the Adagio console. Video courtesy of Dr. Moritoshi Funasako, Na Homolce Hospital, via Adagio Medical.<sup class="fn"><a href="#fn-11">11</a></sup></figcaption>
+      </figure>
+      <div class="ultra-copy">
+        <p class="eyebrow">Next-generation catheter</p>
+        <h2 id="ultra-h">vCLAS Ultra is built for a single freeze per lesion</h2>
+        <p>vCLAS<span class="tm">&#8482;</span> Ultra is a smaller, more flexible catheter now in a staged IDE sub-study, approved by the FDA for 55 proposed patients.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup> Enrollment had reached 26 patients by December 3, 2026.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p>
+        <p>The first patient was treated at the Hospital of the University of Pennsylvania under Expanded Access,<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup> and the first in the sub-study at Banner &ndash; University Medical Center Phoenix.<sup class="fn"><a href="#fn-7">7</a></sup></p>
+      </div>
+    </div>
+    <div class="table-scroll gen" tabindex="0" role="region" aria-label="First and second generation vCLAS catheters compared">
+      <table class="fin">
+        <thead><tr><th scope="col">Catheter</th><th scope="col" class="num">Freezes per lesion</th><th scope="col" class="num">Freeze time per lesion</th><th scope="col" class="num">Element length</th><th scope="col" class="num">Electrodes</th><th scope="col" class="num">Shaft stiffness</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">vCLAS</th><td class="num">2</td><td class="num">about 4 min</td><td class="num">15 mm</td><td class="num">8</td><td class="num">Uniform</td></tr>
+          <tr class="hi"><th scope="row">vCLAS Ultra</th><td class="num">1</td><td class="num">30 to 60 sec</td><td class="num">12 mm</td><td class="num">6</td><td class="num">Variable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small gen-n">vCLAS Ultra freeze times are based on pre-clinical data.<sup class="fn"><a href="#fn-6">6</a></sup> Both systems are investigational in the United States.</p>
+  </div>
+</section>
+
+<section id="milestones" class="sec-white ms" aria-labelledby="milestones-h">
+  <div class="ms-copy">
+    <h2 id="milestones-h">CE Marked in Europe, under review at the FDA</h2>
+    <ol class="dated">
+      <li><time datetime="2024-03">Mar 2024</time><span>CE Mark for the vCLAS Ventricular Ablation System<sup class="fn"><a href="#fn-2">2</a></sup></span></li>
+      <li><time datetime="2025-04">Apr 2025</time><span>FDA Breakthrough Device designation<sup class="fn"><a href="#fn-2">2</a></sup></span></li>
+      <li><time datetime="2025-10">Oct 2025</time><span>FULCRUM-VT enrollment complete<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+      <li><time datetime="2026-04-26">Apr 26, 2026</time><span>Pivotal results presented at Heart Rhythm Society 2026<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+      <li><time datetime="2026-05-21">May 21, 2026</time><span>Premarket Approval submission announced<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></span></li>
+      <li><time datetime="2026-09-23">Sep 23, 2026</time><span>Board begins a formal review of strategic alternatives, with the aim of maximizing shareholder value<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup></span></li>
+      <li class="next"><time>Q4 2026 or Q1 2027</time><span>Projected FDA approval of vCLAS, subject to the agency's response time<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+    </ol>
+  </div>
+  <figure class="ms-photo">
+    <img src="img/booth.jpg" alt="The Adagio Medical booth at a medical congress, with a hanging Adagio sign and a panel reading Ultra-low temperature VT cryoablation" width="1200" height="1600" loading="lazy">
+    <figcaption>The Adagio booth at a medical congress, undated. Adagio Medical, adagiomedical.com</figcaption>
+  </figure>
+</section>
+
+<section id="leadership" class="sec-tint ld" aria-labelledby="leadership-h">
+  <div class="wrap">
+    <div class="spine"><h2 id="leadership-h">Leadership and board</h2></div>
+    <ul class="people">
+      <li><img src="img/usen.jpg" alt="Todd Usen" width="320" height="320" loading="lazy"><h3>Todd Usen</h3><p>Chief Executive Officer and Director</p></li>
+      <li><img src="img/kaster.jpg" alt="Deborah Kaster" width="320" height="320" loading="lazy"><h3>Deborah Kaster</h3><p>Chief Financial Officer and Chief Business Officer</p></li>
+      <li><img src="img/babkin.jpg" alt="Alex Babkin" width="320" height="320" loading="lazy"><h3>Alex Babkin, PhD</h3><p>Chief Technology Officer</p></li>
+      <li><img src="img/jubran.jpg" alt="Nabil Jubran" width="320" height="320" loading="lazy"><h3>Nabil Jubran</h3><p>Chief Compliance Officer</p></li>
+    </ul>
+    <div class="board"><h3>Board of Directors</h3><p>Orly Mishan (Chairperson), James L. Cox, Sandra Gardiner, Keyvan Mirsaeedi-Farahani, Timothy Moran, Sean Salmon and Todd Usen<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup></p></div>
+  </div>
+</section>
+
+<section id="investors" class="inv" aria-labelledby="investors-h">
+  <div class="inv-field"><div class="inv-in">
+    <h2 id="investors-h">Investor information</h2>
+    <div class="inv-ctas">
+      <a class="btn btn-white" href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926095987/tm2623192d1_ex99-1.htm" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost-light" href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926127671/adgm-ex99d1.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      <a class="btn btn-ghost-light" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0002006986&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a>
+      <a class="btn btn-ghost-light" href="https://investors.adagiomedical.com?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=adagio-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Adagio investor relations site</a>
+    </div>
+    <address>
+      <b>Investor contact</b>
+      <span>Deborah Kaster, Chief Financial Officer and Chief Business Officer</span>
+      <a href="mailto:dkaster@adagiomedical.com">dkaster@adagiomedical.com</a>
+      <a href="tel:+19493481188">(949) 348-1188</a>
+      <span>26051 Merit Circle, Suite 102, Laguna Hills, CA 92653</span>
+    </address>
+  </div></div>
+  <div class="inv-data sec-white"><div class="inv-in">
+    <h3>At a glance</h3>
+    <dl class="facts">
+      <div><dt>Listing</dt><dd>Nasdaq Capital Market: ADGM</dd></div>
+      <div><dt>Shares outstanding</dt><dd>983,434 at November 11, 2026, after the 1-for-30 reverse split effective November 6, 2026<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+      <div><dt>Cash and cash equivalents</dt><dd>$3.1M at September 30, 2026<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+      <div><dt>Research and development</dt><dd>$1.8M in the third quarter of 2026, against $2.8M a year earlier<sup class="fn"><a href="#fn-7">7</a></sup></dd></div>
+      <div><dt>Net loss, 2025</dt><dd>$25.1M<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+    </dl>
+    <h3>Company news</h3>
+    <ul class="news">
+      <li><time datetime="2026-11-16">Nov 16, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926127671/adgm-ex99d1.htm" target="_blank" rel="noopener">Adagio Medical Reports Third Quarter 2026 Results</a></li>
+      <li><time datetime="2026-09-23">Sep 23, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926109821/adgm-20260923xex99.htm" target="_blank" rel="noopener">Adagio Medical Announces Strategic Review Process to Maximize Shareholder Value</a></li>
+      <li><time datetime="2026-05-21">May 21, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926065180/tm2614299d2_ex99-1.htm" target="_blank" rel="noopener">Adagio Medical Submits Premarket Approval Application to FDA for vCLAS&reg; Ventricular Ablation System for the Treatment of Ventricular Tachycardia</a></li>
+      <li><time datetime="2026-04-26">Apr 26, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926048833/tm2612751d1_ex99-1.htm" target="_blank" rel="noopener">Adagio Medical Announces Positive Pivotal Results for vCLAS&reg; Ventricular Ablation System</a></li>
+    </ul>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo-white.svg" alt="Adagio Medical" width="586" height="216">
+  <p class="footer-links"><a href="https://investors.adagiomedical.com?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=adagio-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0002006986&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://adagiomedical.com/us?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=adagio-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">adagiomedical.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000200698626000003/0002006986-26-000003-index.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025</a>, filed Mar 27, 2026: VT and its treatment, market estimates, technology, patents, trial enrollment, 2025 net loss</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926127672/0001104659-26-127672-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 16, 2026: CE Mark, Breakthrough Device designation, cash, shares outstanding, reverse split</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926048833/tm2612751d1_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Adagio Medical Announces Positive Pivotal Results for vCLAS&reg; Ventricular Ablation System&rdquo;</a>, press release, Apr 26, 2026. The 2.4% rate of major adverse events includes four (1.9%) peri-procedural deaths. This release says two (1.0%) were adjudicated as possibly related to the investigational device; the Form 10-K and the November 2026 Form 10-Q say one (0.5%) was adjudicated as definitely related. The release gives 20 trial centers, the two filings 19</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926065180/tm2614299d2_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Adagio Medical Submits Premarket Approval Application to FDA for vCLAS&reg; Ventricular Ablation System for the Treatment of Ventricular Tachycardia&rdquo;</a>, press release, May 21, 2026</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926134386/tm2631236d1_ex99-1.htm" target="_blank" rel="noopener">Investor Q&amp;A, December 3, 2026</a>, Exhibit 99.1 to Form 8-K: projected approval timing and sub-study enrollment</li>
+  <li id="fn-6"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926095987/tm2623192d1_ex99-1.htm" target="_blank" rel="noopener">Investor presentation, August 2026</a>, Exhibit 99.1 to Form 8-K: lesion depth by energy source (slide 11, citing De Potter 2023 and Verma 2024), catheter comparison and pre-clinical freeze times</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926127671/adgm-ex99d1.htm" target="_blank" rel="noopener">&ldquo;Adagio Medical Reports Third Quarter 2026 Results&rdquo;</a>, press release, Nov 16, 2026</li>
+  <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926040673/tm2611362d1_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Adagio Medical Receives IDE Approval from the FDA to Investigate Next-Generation vCLAS&reg; Ventricular Ablation System&rdquo;</a>, press release, Apr 8, 2026</li>
+  <li id="fn-9"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926093791/tm2622801d1_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Adagio Medical Reports Second Quarter 2026 Results&rdquo;</a>, press release, Aug 11, 2026</li>
+  <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000110465926109821/adgm-20260923xex99.htm" target="_blank" rel="noopener">&ldquo;Adagio Medical Announces Strategic Review Process to Maximize Shareholder Value&rdquo;</a>, press release, Sep 23, 2026. The company has set no timetable, and there is no assurance that the review will lead to a transaction</li>
+  <li id="fn-11"><a href="https://adagiomedical.com/technology-ulta" target="_blank" rel="noopener">ULTA technology</a>, adagiomedical.com: &ldquo;ULTA Science&rdquo; video prepared for Heart Rhythm Society 2026, including study guidance on lesion depth (data on file, CS-300)</li>
+  <li id="fn-12"><a href="https://www.sec.gov/Archives/edgar/data/2006986/000114036126045087/ny20085259x2_def14a.htm" target="_blank" rel="noopener">Definitive proxy statement</a>, filed Nov 20, 2026: Board of Directors. Management and the Chairperson title are from adagiomedical.com</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Adagio Medical investor relations website. It is not affiliated with, endorsed by, or maintained by Adagio Medical Holdings, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://investors.adagiomedical.com">investors.adagiomedical.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 reports substantial doubt, and the possibility that it may be forced to wind down its operations if no strategic alternative is available; the outcome of the strategic alternatives review announced in September 2026, which may not lead to a transaction; the September 2026 workforce reduction; continued listing on The Nasdaq Capital Market, including the minimum bid price and stockholders' equity notices; its 13% senior secured convertible notes, including alternate conversion pricing, and the dilution that conversions, reverse stock splits or new financings may cause; the timing and outcome of FDA review of the vCLAS Premarket Approval application; enrollment and results of the vCLAS Ultra sub-study, and the risk that pre-clinical or single-arm results are not confirmed in later studies; the paused European commercial activity; coverage and reimbursement; competition; reliance on third parties; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Adagio's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its August 2026 investor presentation, its press releases through November 16, 2026 and its investor Q&amp;A of December 3, 2026, the latest available when this page was built. The vCLAS and vCLAS Ultra systems are investigational in the United States.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
